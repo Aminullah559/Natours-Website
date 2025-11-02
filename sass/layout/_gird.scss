@@ -1,0 +1,73 @@
+@use "../abstracts/variables";
+@use "../abstracts/mixins";
+
+.row {
+  max-width: variables.$grid-width;
+  margin: 0 auto;
+
+  // &::after {
+  //   content: "";
+  //   display: table;
+  //   clear: both;
+  // }
+  @include mixins.clearfix;
+
+  &:not(:last-child) {
+    margin-bottom: variables.$guter-vertical;
+
+    @include mixins.respond(tab-port) {
+      margin-bottom: variables.$gutter-vertical-small;
+    }
+  }
+
+  @include mixins.respond(tab-port) {
+    max-width: 50%;
+    padding: 3rem 0;
+  }
+
+  [class^="col-"] {
+    &:not(:last-child) {
+      margin-right: variables.$guter-horizontal;
+
+      @include mixins.respond(tab-port) {
+        margin-bottom: variables.$gutter-vertical-small;
+        margin-right: 0;
+      }
+    }
+    float: left;
+
+    @include mixins.respond(tab-port) {
+      width: 100% !important;
+    }
+  }
+
+  .col-1-of-2 {
+    width: calc((100% - #{variables.$guter-horizontal}) / 2);
+  }
+
+  .col-1-of-3 {
+    width: calc((100% - 2 * #{variables.$guter-horizontal}) / 3);
+  }
+
+  .col-2-of-3 {
+    width: calc(
+      2 * ((100% - 2 * #{variables.$guter-horizontal}) / 3) + #{variables.$guter-horizontal}
+    );
+  }
+
+  .col-1-of-4 {
+    width: calc((100% - 3 * #{variables.$guter-horizontal}) / 4);
+  }
+
+  .col-2-of-4 {
+    width: calc(
+      2 * ((100% - 3 * #{variables.$guter-horizontal}) / 4) + #{variables.$guter-horizontal}
+    );
+  }
+
+  .col-3-of-4 {
+    width: calc(
+      3 * ((100% - 3 * #{variables.$guter-horizontal}) / 4) + 2 *#{variables.$guter-horizontal}
+    );
+  }
+}
